@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "pvpbot",
+	"version": "${version}",
+	"name": "PvP-Bot",
+	"description": "Nahkampf-Bot fuer Anarchy-PvP. Taste G: Gegner waehlen bzw. ausschalten.",
+	"authors": ["Joni231"],
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["de.pvpbot.PvpBotClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,35 @@
+PvP-Bot fuer Minecraft 26.3 (Fabric) - Anleitung
+================================================
+
+EINMALIG: MOD ZUSAMMENBAUEN
+1. Java 25 installieren (kostenlos):
+   https://adoptium.net -> "Temurin 25 (LTS)" fuer Windows herunterladen.
+   Beim Installieren "Set JAVA_HOME variable" anklicken (auf "Will be installed" stellen).
+2. Diese ZIP entpacken, z. B. nach C:\pvpbot
+3. Den Ordner C:\pvpbot oeffnen, oben in die Adresszeile "cmd" tippen und Enter druecken.
+4. Im schwarzen Fenster eingeben:   gradlew.bat build
+   Beim ersten Mal laedt das einige Minuten Dateien herunter. Am Ende steht "BUILD SUCCESSFUL".
+5. Die fertige Mod liegt danach hier:   C:\pvpbot\build\libs\pvpbot-1.0.0.jar
+
+INSTALLIEREN
+6. Fabric Installer von https://fabricmc.net/use/installer/ (kostenlos), Version 26.3 waehlen.
+7. Fabric API fuer 26.3 von https://modrinth.com/mod/fabric-api herunterladen (kostenlos).
+8. pvpbot-1.0.0.jar und die Fabric-API-Datei in diesen Ordner legen:
+   %appdata%\.minecraft\mods
+9. Im Launcher das Fabric-Profil starten.
+
+BENUTZEN
+- Taste G: Liste aller Spieler oeffnet sich. Auf einen Namen klicken -> der Bot kaempft.
+- Nochmal G: Bot aus, du hast sofort wieder die Kontrolle.
+- Oben links siehst du, was der Bot gerade macht.
+- "Arena" im selben Fenster: zwei Ecken setzen, der Bot verlaesst die Arena dann nie.
+- Die Taste kannst du in Optionen -> Steuerung -> Tastenbelegung aendern.
+- Freunde, die nie angegriffen werden: in .minecraft\config\pvpbot.json bei "freunde" eintragen,
+  z. B.  "freunde": ["Name1", "Name2"]
+
+KIT-TIPPS
+- Schwert UND Axt (Axt zum Schild-Brechen), Schild in der Zweithand.
+- Goldene Aepfel, Spinnweben, Enderperlen, Blocks (z. B. Cobblestone), Wasser- und Lavaeimer,
+  Splash-Traenke (Staerke, Speed, Feuerresistenz), EXP-Flaschen, Essen.
+- Ruestung mit Reparatur (Mending), Schuhe mit Federfall.
+- Die ersten 16 Perlen und 16 Essen (einstellbar) ruehrt der Bot nie an - die sind fuer dich.

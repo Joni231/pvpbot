@@ -1,0 +1,59 @@
+PvP-Bot - Versionen
+===================
+Schema:  A.B.C
+  A = Art des Bots (1 = Schwert-PvP)
+  B = neue Funktionen
+  C = nur Fehlerkorrekturen
+
+1.4.0
+- Verteidigungsmodus nach dem Kill bei Spielern: schlaegt nur zurueck, wer angreift,
+  bewegt sich etwas fuer Combos, verfolgt aber niemanden. Bleibt an, bis du mit G
+  uebernimmst oder ein neues Ziel waehlst. Mobs werden weiterhin komplett erledigt.
+- Netz-Trick: bei wenig Leben Netze rundherum setzen, Gapple essen, dann mit Wasser
+  alles wegspuelen. Ohne Netze oder bei sehr wenig Leben: wegperlen wie bisher.
+- Attribute Swapping fuers Schildbrechen (Schwert-Cooldown + Axt im selben Tick),
+  Timing in 1 % der Faelle verpasst.
+- Schlaege bei 98-102 % Cooldown; nur noch 1 % verpatzte Schlaege.
+- Einstellungsmenue im Spiel entfernt (Werte stehen im Code, Aenderungen per Chat).
+- Wasser: Bot schwimmt dem Gegner hinterher und bleibt an der Oberflaeche.
+
+1.3.0
+- Nach dem Kill: greift noch jemand an, macht der Bot weiter. Spieler: kurz zurueck-
+  schlagen, dann in Sicherheit (wegperlen, Wand, heilen), danach aus. Mobs: alle in der
+  Naehe erledigen, bei mehreren Mobs 2-3 Bloecke hochbauen und von oben schlagen.
+- Feindliche Mobs werden jetzt auch im Kampf als zweiter Gegner erkannt.
+- Lava: wird nicht mehr direkt neben dem Bot gesetzt und frueher wieder eingesammelt
+  (sonst bremst sie einen beim Hinterherlaufen).
+
+1.2.1
+- Wand ist jetzt immer 2 breit und 2 hoch, direkt zwischen Bot und Gegner.
+- Gegner im Loch: Bot schleicht zur Kante (faellt nicht rein) und schlaegt von oben.
+  Kommt er nicht in Reichweite, baut er schleichend Bloecke nach vorne, bis er rankommt.
+  Kein Hinterherperlen ins Loch mehr.
+- Weggehen menschlicher: Rueckzugsabstand (Gegner ausserhalb der Arena, Ausweichen beim
+  Essen) wechselt immer wieder; Wegpearlen landet unterschiedlich weit (ca. 8-18 Bloecke).
+- Gegner perlt sich weg: Bot perlt nicht hinterher, bleibt und nutzt die Zeit zum Heilen.
+- Bauen langsamer und natuerlicher: Reaktionszeit, ruhigeres Hinschauen, kleine
+  unterschiedliche Pausen zwischen den Bloecken (gilt auch fuer Netze).
+
+1.2.0
+- Nahkampf: bleibt dran statt im Kreis zu laufen (naeher ran, kaum noch seitlich).
+- Knockback-Combos: fliegt der Gegner weg, sprintet der Bot hinterher und setzt
+  Sprint-Treffer mit extra Knockback; W-Tap nach jedem Treffer. Krits weiterhin,
+  wenn der Gegner nah bleibt.
+- Arena: im G-Fenster "Arena" -> zwei Ecken setzen. Der Bot verlaesst sie nie,
+  laeuft bei Rausschubsen sofort zurueck und wirft Perlen nur nach innen.
+- Gegner verlaesst die Arena: Bot greift nicht an, perlt weiter rein, baut eine
+  Wand zum Gegner, heilt in der Zeit; blockt Pfeile mit dem Schild.
+- Suchfeld im G-Fenster: Namen eintippen, Enter waehlt den ersten Treffer.
+
+1.1.0
+- Testmodus: Im G-Fenster oben "Test: ..." - greift an, was du gerade anschaust
+  (z. B. Schaufensterpuppe /summon minecraft:mannequin oder einen Mob).
+
+1.0.1
+- Fehlerkorrektur: Bauen schlug fehl (gesperrter Zugriff auf die Blickrichtung in 26.3).
+
+1.0.0
+- Erste Version: Nahkampf mit Krits, Schild, Axt gegen Schild, Netze, Lava, Wasser,
+  Perlen, Wand, Gapples, Traenke, EXP-Reparatur, Ruestungsschutz, Hotbar nachfuellen.

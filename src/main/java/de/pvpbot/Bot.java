@@ -1,7 +1,6 @@
 package de.pvpbot;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
@@ -9,7 +8,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -21,7 +19,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -196,10 +193,10 @@ public final class Bot {
 
 	void msg(String s) {
 		LocalPlayer p = Minecraft.getInstance().player;
-		if (p != null) p.sendSystemMessage(Component.literal("§6[PvP-Bot]§r " + s));
+		if (p != null) V.chat(Component.literal("§6[PvP-Bot]§r " + s));
 	}
 
-	public void drawHud(GuiGraphicsExtractor g) {
+	public void drawHud(Gfx g) {
 		if (!active) return;
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return;
@@ -228,7 +225,7 @@ public final class Bot {
 			stop("Du bist gestorben – Bot aus.");
 			return;
 		}
-		if (mc.gui.screen() != null) { // Chat, Inventar usw. offen -> pausieren
+		if (V.screen() != null) { // Chat, Inventar usw. offen -> pausieren
 			ctl.releaseAll(mc);
 			return;
 		}
@@ -798,8 +795,8 @@ public final class Bot {
 			return false;
 		}
 		mc.gameMode.attack(p, t);
-		p.swing(InteractionHand.MAIN_HAND, p.getMainHandItem().getAttackAnimation(), false);
-		p.connection.send(ServerboundPunchPacket.INSTANCE);
+		V.swingAttack(p);
+		V.punch(p);
 		lastAttackTick = tick;
 		if (t == enemy.entity) enemy.lastOurHitTick = tick;
 		nextThr = 0.98f + rnd.nextFloat() * 0.02f; // 98–100 %
@@ -950,11 +947,10 @@ public final class Bot {
 	boolean useItemSwing(Minecraft mc, LocalPlayer p, InteractionHand hand) {
 		ItemStack stack = p.getItemInHand(hand);
 		if (stack.isEmpty()) return false;
-		var animation = stack.getInteractAnimation();
 		InteractionResult result = mc.gameMode.useItem(p, hand);
 		if (result instanceof InteractionResult.Success success) {
-			if (success.swingSource() == InteractionResult.SwingSource.PREDICTED) p.swing(hand, animation, false);
-			p.itemUsed(hand);
+			if (success.swingSource() == V.CLIENT_SWING) V.swingUse(p, hand, stack);
+			V.itemUsed(p, hand);
 			return true;
 		}
 		return false;
@@ -963,13 +959,12 @@ public final class Bot {
 	boolean useItemOnSwing(Minecraft mc, LocalPlayer p, BlockHitResult hit) {
 		InteractionHand hand = InteractionHand.MAIN_HAND;
 		ItemStack stack = p.getItemInHand(hand);
-		var animation = stack.getInteractAnimation();
 		int oldCount = stack.getCount();
 		InteractionResult result = mc.gameMode.useItemOn(p, hand, hit);
 		if (result instanceof InteractionResult.Success success) {
-			if (success.swingSource() == InteractionResult.SwingSource.PREDICTED) {
-				p.swing(hand, animation, false);
-				if (!stack.isEmpty() && stack.getCount() != oldCount) p.itemUsed(hand);
+			if (success.swingSource() == V.CLIENT_SWING) {
+				V.swingUse(p, hand, stack);
+				if (!stack.isEmpty() && stack.getCount() != oldCount) V.itemUsed(p, hand);
 			}
 			return true;
 		}
@@ -1175,14 +1170,14 @@ public final class Bot {
 			boolean free = p.getInventory().getFreeSlot() >= 0;
 			List<Tasks.Click> clicks = new ArrayList<>();
 			if (spare >= 0 && free) {
-				clicks.add(new Tasks.Click(armorMenu, 0, ContainerInput.QUICK_MOVE));
-				clicks.add(new Tasks.Click(Inv.menuSlot(spare), 0, ContainerInput.QUICK_MOVE));
+				clicks.add(new Tasks.Click(armorMenu, 0, InvClick.QUICK_MOVE));
+				clicks.add(new Tasks.Click(Inv.menuSlot(spare), 0, InvClick.QUICK_MOVE));
 			} else if (spare >= 0) {
-				clicks.add(new Tasks.Click(Inv.menuSlot(spare), 0, ContainerInput.PICKUP));
-				clicks.add(new Tasks.Click(armorMenu, 0, ContainerInput.PICKUP));
-				clicks.add(new Tasks.Click(Inv.menuSlot(spare), 0, ContainerInput.PICKUP));
+				clicks.add(new Tasks.Click(Inv.menuSlot(spare), 0, InvClick.PICKUP));
+				clicks.add(new Tasks.Click(armorMenu, 0, InvClick.PICKUP));
+				clicks.add(new Tasks.Click(Inv.menuSlot(spare), 0, InvClick.PICKUP));
 			} else if (free) {
-				clicks.add(new Tasks.Click(armorMenu, 0, ContainerInput.QUICK_MOVE));
+				clicks.add(new Tasks.Click(armorMenu, 0, InvClick.QUICK_MOVE));
 			} else {
 				continue;
 			}
@@ -1199,7 +1194,7 @@ public final class Bot {
 			int s = Inv.findMain(Inv::isShield);
 			if (s < 0) s = Inv.findHotbar(Inv::isShield);
 			if (s >= 0) {
-				Inv.click(Inv.menuSlot(s), 40, ContainerInput.SWAP);
+				Inv.click(Inv.menuSlot(s), 40, InvClick.SWAP);
 				return true;
 			}
 		}
@@ -1208,7 +1203,7 @@ public final class Bot {
 			if (want == null || !in.getItem(i).isEmpty()) continue;
 			int m = Inv.findMain(s -> s.is(want));
 			if (m >= 0) {
-				Inv.click(m, i, ContainerInput.SWAP);
+				Inv.click(m, i, InvClick.SWAP);
 				return true;
 			}
 		}
@@ -1225,7 +1220,7 @@ public final class Bot {
 			ItemStack cur = in.getItem(i);
 			if (!cur.isEmpty() && cur.is(want)) continue;
 			int m = Inv.findMain(s -> s.is(want));
-			if (m >= 0) Inv.click(m, i, ContainerInput.SWAP);
+			if (m >= 0) Inv.click(m, i, InvClick.SWAP);
 		}
 	}
 

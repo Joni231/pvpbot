@@ -8,7 +8,7 @@ import net.minecraft.world.item.Items;
 
 /** Meteor-Addon: der Bot als Modul "pvp-bot" in der Kategorie "PvP-Bot". */
 public class Addon extends MeteorAddon {
-	public static final Category CATEGORY = new Category("PvP-Bot", Items.DIAMOND_SWORD::getDefaultInstance);
+	public static final Category CATEGORY = VMeteor.category("PvP-Bot", Items.DIAMOND_SWORD);
 	public static PvpBotModule MODULE;
 
 	@Override

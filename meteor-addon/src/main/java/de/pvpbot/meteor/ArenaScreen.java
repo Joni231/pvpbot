@@ -1,6 +1,5 @@
 package de.pvpbot.meteor;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -9,7 +8,7 @@ import net.minecraft.network.chat.Component;
 /**
  * Arena festlegen: in eine Ecke stellen -> "Ecke 1 = hier", in die gegenüberliegende -> "Ecke 2 = hier".
  */
-public class ArenaScreen extends Screen {
+public class ArenaScreen extends VScreen {
 	private final Screen parent;
 
 	public ArenaScreen(Screen parent) {
@@ -60,8 +59,7 @@ public class ArenaScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+	protected void draw(Gfx graphics, int mouseX, int mouseY, float delta) {
 		BotConfig c = BotConfig.C;
 		int cx = this.width / 2;
 		graphics.centeredText(this.font, "PvP-Bot: Arena festlegen", cx, 12, 0xFFFFFFFF);
@@ -80,7 +78,7 @@ public class ArenaScreen extends Screen {
 	@Override
 	public void onClose() {
 		BotConfig.save();
-		this.minecraft.gui.setScreen(parent);
+		V.setScreen(parent);
 	}
 
 	@Override

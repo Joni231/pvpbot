@@ -1,7 +1,6 @@
 package de.pvpbot;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -23,7 +22,7 @@ import java.util.Set;
 /**
  * Liste aller Spieler auf dem Server mit Suchfeld. Spieler in Sichtweite stehen oben (nach Entfernung sortiert).
  */
-public class PlayerSelectScreen extends Screen {
+public class PlayerSelectScreen extends VScreen {
 	private final List<String> names = new ArrayList<>();
 	private final List<String> shown = new ArrayList<>();
 	private final Map<String, Double> dist = new HashMap<>();
@@ -109,7 +108,7 @@ public class PlayerSelectScreen extends Screen {
 		}).pos(cx - 128, by).size(30, 20).build();
 		this.addRenderableWidget(prev);
 		this.addRenderableWidget(Button.builder(Component.literal("Arena"),
-			b -> this.minecraft.gui.setScreen(new ArenaScreen(this))).pos(cx - 94, by).size(90, 20).build());
+			b -> V.setScreen(new ArenaScreen(this))).pos(cx - 94, by).size(90, 20).build());
 		this.addRenderableWidget(Button.builder(Component.literal("Abbrechen"), b -> this.onClose())
 			.pos(cx + 4, by).size(90, 20).build());
 		next = Button.builder(Component.literal(">"), b -> {
@@ -164,8 +163,7 @@ public class PlayerSelectScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+	protected void draw(Gfx graphics, int mouseX, int mouseY, float delta) {
 		graphics.centeredText(this.font, "PvP-Bot: Namen eintippen oder auswählen  (Seite " + (page + 1) + "/" + pages + ")",
 			this.width / 2, 12, 0xFFFFFFFF);
 		if (shown.isEmpty()) {

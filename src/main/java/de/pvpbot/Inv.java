@@ -12,7 +12,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -161,9 +160,9 @@ final class Inv {
 			&& p.containerMenu.getCarried().isEmpty();
 	}
 
-	static void click(int menuSlot, int button, ContainerInput type) {
+	static void click(int menuSlot, int button, InvClick type) {
 		Minecraft m = mc();
-		m.gameMode.handleContainerInput(m.player.inventoryMenu.containerId, menuSlot, button, type, m.player);
+		V.click(m.player.inventoryMenu.containerId, menuSlot, button, type, m.player);
 	}
 
 	static void select(int slot) {
@@ -190,7 +189,7 @@ final class Inv {
 			target = Mth.clamp(BotConfig.C.tauschSlot - 1, 0, 8);
 			if (target == bestWeaponSlot()) target = (target + 8) % 9;
 		}
-		click(m, target, ContainerInput.SWAP);
+		click(m, target, InvClick.SWAP);
 		return target;
 	}
 

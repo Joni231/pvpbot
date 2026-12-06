@@ -21,9 +21,9 @@
 		"meteor-client:color": "220,60,60"
 	},
 	"depends": {
-		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.3",
-		"java": ">=25",
+		"fabricloader": ">=0.18.2",
+		"minecraft": "${mc_range}",
+		"java": ">=${java_version}",
 		"fabric-api": "*",
 		"meteor-client": "*"
 	},

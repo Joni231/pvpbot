@@ -41,7 +41,10 @@ jobs:
           for f in $(find ~/.gradle/caches .gradle -name "minecraft-merged*.jar" 2>/dev/null | grep -v sources); do cp $f build/deps/; done
           find ~/.gradle/caches -path "*fabric-api*" -name "*.jar" | grep -v sources | xargs -I{} cp {} build/deps/ || true
           ls build/deps | head -100; du -sh build/deps
-      - uses: actions/upload-artifact@v4
-        with:
-          name: deps-${{ matrix.mc }}
-          path: meteor-addon/build/deps
+      - name: Schnittstellen ausgeben
+        run: |
+          CP=$(ls meteor-addon/build/deps/*.jar | tr '\n' ':')
+          while read c; do
+            echo "### CLASS $c"
+            javap -cp "$CP" -protected "$c" 2>&1 | grep -v "^Compiled from" || true
+          done < .github/classes.txt

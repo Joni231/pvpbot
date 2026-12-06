@@ -6,9 +6,9 @@ import meteordevelopment.meteorclient.systems.modules.Category;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import net.minecraft.world.item.Items;
 
-/** Meteor-Addon: der Bot als Modul "pvp-bot" in der Kategorie "Bots". */
+/** Meteor-Addon: der Bot als Modul "pvp-bot" in der Kategorie "PvP-Bot". */
 public class Addon extends MeteorAddon {
-	public static final Category CATEGORY = new Category("Bots", Items.DIAMOND_SWORD::getDefaultInstance);
+	public static final Category CATEGORY = new Category("PvP-Bot", Items.DIAMOND_SWORD::getDefaultInstance);
 	public static PvpBotModule MODULE;
 
 	@Override

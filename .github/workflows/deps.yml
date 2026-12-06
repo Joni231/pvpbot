@@ -1,0 +1,47 @@
+name: Abhaengigkeiten sammeln (nur fuer Entwicklung)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [deps]
+
+jobs:
+  deps:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ['1.21.11', '26.1', '26.2', '26.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Aufloesen
+        run: |
+          cd meteor-addon && chmod +x gradlew
+          cat >> build.gradle <<'G'
+
+          tasks.register('sammeln', Copy) {
+          	from configurations.compileClasspath
+          	into "$buildDir/deps"
+          }
+          G
+          cp build.gradle build-legacy.gradle.tmp; cat >> build-legacy.gradle <<'G'
+
+          tasks.register('sammeln', Copy) {
+          	from configurations.compileClasspath
+          	into "$buildDir/deps"
+          }
+          G
+          for i in 1 2 3; do ./gradlew sammeln -Pmc=${{ matrix.mc }} --no-configuration-cache && break; sleep 30; done
+          find ~/.gradle/caches .gradle -name "minecraft-merged*.jar" -o -name "minecraft-clientOnly*.jar" -o -name "minecraft-common*.jar" 2>/dev/null | grep -v sources | head
+          for f in $(find ~/.gradle/caches .gradle -name "minecraft-merged*.jar" 2>/dev/null | grep -v sources); do cp $f build/deps/; done
+          find ~/.gradle/caches -path "*fabric-api*" -name "*.jar" | grep -v sources | xargs -I{} cp {} build/deps/ || true
+          ls build/deps | head -100; du -sh build/deps
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deps-${{ matrix.mc }}
+          path: meteor-addon/build/deps

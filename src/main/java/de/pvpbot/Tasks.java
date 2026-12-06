@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
@@ -424,7 +423,7 @@ final class Tasks {
 		}
 	}
 
-	record Click(int slot, int button, ContainerInput type) {
+	record Click(int slot, int button, InvClick type) {
 	}
 
 	/** Inventar-Klicks nacheinander (Rüstung tauschen/ausziehen). */

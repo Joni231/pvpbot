@@ -17,7 +17,7 @@ public class PvpBotModule extends Module {
 	@Override
 	public void onActivate() {
 		grace = 5;
-		if (mc.player != null && !Bot.INSTANCE.isActive() && mc.gui.screen() == null) mc.gui.setScreen(new PlayerSelectScreen());
+		if (mc.player != null && !Bot.INSTANCE.isActive() && V.screen() == null) V.setScreen(new PlayerSelectScreen());
 	}
 
 	@Override
@@ -33,7 +33,7 @@ public class PvpBotModule extends Module {
 			return;
 		}
 		if (Bot.INSTANCE.isActive()) return;
-		Screen s = mc.gui.screen();
+		Screen s = V.screen();
 		if (s instanceof PlayerSelectScreen || s instanceof ArenaScreen) return;
 		toggle();
 	}

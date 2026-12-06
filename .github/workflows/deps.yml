@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mc: ['26.3']
+        mc: ['1.21.11', '26.1', '26.2', '26.3']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -45,11 +45,7 @@ jobs:
             echo "### CLASS $c"
             javap -cp "$CP" -protected "$c" 2>&1 | grep -v "^Compiled from" || true
           done < .github/classes.txt
-      - name: Weltgenerierung
+      - name: Mixin-Ziele
         run: |
-          MC=$(ls meteor-addon/build/deps/minecraft-*.jar | head -1); echo "MCJAR $MC"
           CP=$(ls meteor-addon/build/deps/*.jar | tr '\n' ':')
-          unzip -l "$MC" | awk '{print $4}' | grep -E "levelgen/(feature|placement)/[^/]*\.class$|levelgen/feature/configurations/|world/level/levelgen/[A-Za-z]*Ore|feature/Ore" | grep -v '\$' | sed 's/\.class$//; s#/#.#g' > /tmp/wg.txt
-          echo "### LIST"; cat /tmp/wg.txt
-          for c in $(grep -iE "ore|ConfiguredFeature|PlacedFeature|feature\.Feature$|FeatureConfiguration|Configured" /tmp/wg.txt); do echo "### CLASS $c"; javap -cp "$CP" -protected "$c" 2>&1; done
-          for c in net.minecraft.data.registries.VanillaRegistries net.minecraft.core.RegistryAccess net.minecraft.core.HolderLookup$Provider net.minecraft.world.level.levelgen.feature.BlockReplacement net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest net.minecraft.world.level.levelgen.feature.FeatureTypes net.minecraft.world.level.biome.BiomeGenerationSettings net.minecraft.world.level.biome.FeatureSorter 'net.minecraft.world.level.biome.FeatureSorter$StepFeatureData'; do echo "### CLASS $c"; javap -cp "$CP" -protected "$c" 2>&1; done
+          for c in net.minecraft.client.Minecraft net.minecraft.client.multiplayer.MultiPlayerGameMode; do echo "### PRIV $c"; javap -cp "$CP" -p "$c" 2>&1 | grep -E " (startAttack|continueAttack|ensureHasSentCarriedItem|attack|missTime)\b"; done

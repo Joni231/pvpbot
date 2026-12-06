@@ -6,9 +6,18 @@ Nahkampf-Bot für Anarchy-PvP. **Taste G:** Gegner auswählen bzw. Bot ausschalt
 
 ## ⬇️ Download
 
+**[Alle Downloads (Mod + Meteor-Addon)](https://github.com/Joni231/pvpbot/releases/latest)**
+
+Direkt die normale Mod:
 **[pvpbot-1.4.0.jar herunterladen](https://github.com/Joni231/pvpbot/raw/main/download/pvpbot-1.4.0.jar)**
 
 (Die Datei liegt im Ordner [`download/`](download/).)
+
+## Meteor-Addon
+
+Du nutzt **[Meteor Client](https://meteorclient.com)**? Dann nimm statt der normalen Mod die **Meteor-Addon-Version** (`pvpbot-meteor-….jar`, gleicher Download-Link oben unter „Releases“). Im Meteor-Menü findest du sie in der Kategorie **„Bots“** als Modul **`pvp-bot`**. Einschalten öffnet die Spielerliste – Gegner anklicken, der Bot kämpft. Ausschalten = Bot aus, du hast sofort wieder die Kontrolle.
+
+Für das Addon brauchst du Meteor Client für 26.3 und die Fabric API im Mods-Ordner. Nicht zusammen mit der normalen Mod benutzen.
 
 ## Installieren
 

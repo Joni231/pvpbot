@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "pvpbot-meteor",
+	"version": "${version}",
+	"name": "PvP-Bot (Meteor-Addon)",
+	"description": "Nahkampf-Bot. Einschalten: Gegner waehlen. Ausschalten: Bot aus, du hast die Kontrolle.",
+	"authors": [
+		"Joni231"
+	],
+	"contact": {
+		"sources": "https://github.com/Joni231/pvpbot"
+	},
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"meteor": [
+			"de.pvpbot.meteor.Addon"
+		]
+	},
+	"custom": {
+		"meteor-client:color": "220,60,60"
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"meteor-client": "*"
+	},
+	"breaks": {
+		"pvpbot": "*"
+	}
+}

@@ -37,9 +37,6 @@ jobs:
           }
           G
           for i in 1 2 3; do ./gradlew sammeln -Pmc=${{ matrix.mc }} --no-configuration-cache && break; sleep 30; done
-          find ~/.gradle/caches .gradle -name "minecraft-merged*.jar" -o -name "minecraft-clientOnly*.jar" -o -name "minecraft-common*.jar" 2>/dev/null | grep -v sources | head
-          for f in $(find ~/.gradle/caches .gradle -name "minecraft-merged*.jar" 2>/dev/null | grep -v sources); do cp $f build/deps/; done
-          find ~/.gradle/caches -path "*fabric-api*" -name "*.jar" | grep -v sources | xargs -I{} cp {} build/deps/ || true
           ls build/deps | head -100; du -sh build/deps
       - name: Schnittstellen ausgeben
         run: |

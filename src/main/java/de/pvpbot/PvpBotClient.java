@@ -24,6 +24,7 @@ public class PvpBotClient implements ClientModInitializer {
 	}
 
 	private static void onEndTick(Minecraft mc) {
+		Updater.tick();
 		while (toggleKey.consumeClick()) {
 			if (Bot.INSTANCE.isActive()) {
 				Bot.INSTANCE.stop("Ausgeschaltet – du hast wieder die Kontrolle.");

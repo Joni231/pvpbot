@@ -18,6 +18,7 @@ public class PvpBotClient {
 	}
 
 	private static void onEndTick(Minecraft mc) {
+		Updater.tick();
 		Bot.INSTANCE.tick(mc);
 		if (Addon.MODULE != null) Addon.MODULE.sync();
 	}
